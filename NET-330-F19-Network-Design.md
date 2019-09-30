@@ -54,5 +54,30 @@ Under services, select DHCP
 
 ***
 
+# Lab 5-1 Static NAT
+This lab revolved around setting up static NAT translation on Cisco hardware.
 
+### Configuring NAT on a Cisco Router
+**From global configuration menu**
+1. `interface _interface connected to internal network_`
+2. `ip nat inside`
+3. `exit`
+4. `interface _interface connected to external network_`
+5. `ip nat outside`
+6. `exit`
+7. `ip nat inside source static _IP Address of internal network device_ _IP address to translate to on external network_
+
+***
+
+# Lab 5-2 PAT Configuration
+This lab went over the basics of setting up PAT on Cisco routers.
+
+### Configuring PAT on a Cisco router
+1. View steps above to define the inside and outside interfaces. (Steps 1-5)
+2. Create an Address Pool `ip nat pool PATPool _first ip address in pool_ _last ip address in pool_ netmask _netmask for pool_
+3. Create an access list to define which internal networks are allowed to use PATPool `access-list 1 permit _Internal Network ID Address_ 0.0.0.255`
+
+**_Note: Step 3 needs to be repeated for each internal network that will be using the address pool_**
+
+4. Enable PAT with command `ip nat inside source list 1 pool PATPool overload`
 
