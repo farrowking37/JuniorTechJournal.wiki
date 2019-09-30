@@ -65,7 +65,7 @@ This lab revolved around setting up static NAT translation on Cisco hardware.
 4. `interface _interface connected to external network_`
 5. `ip nat outside`
 6. `exit`
-7. `ip nat inside source static _IP Address of internal network device_ _IP address to translate to on external network_
+7. `ip nat inside source static _IP Address of internal network device_ _IP address to translate to on external network_`
 
 ***
 
