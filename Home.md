@@ -1,7 +1,7 @@
 # Junior Year Technical Journal
 ## Course Journals
 * [[NET-330-F19 Network Design]]
-
+* [[SEC-335-01 Ethical Hacking & Penetration Testing]]
 ***
 
 # Topics Covered
