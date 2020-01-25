@@ -1,0 +1,53 @@
+# Lab 1-3
+
+## The Harvester
+### Purpose
+Automatically gathers OSINT information about a given target after being provided a company or domain name.
+### Usage and arguments
+Within Kali the script can be called from anywhere in the terminal under the name theHarvester
+* -d : Specifies the domain that The Harvester should query
+* -l : Specifies the number of search results that will be displayed
+* -b : Let's you change the source to be searched. options like linkedin, google, trello, and twitter can all be useful options.
+
+## Netcraft Site Report
+### Purpose
+Automatically gathers information about a given website and provides a clean, easy to read report. Provides whois information, their IP allocation, hosting history, technologies the site is using, etc.
+### Usage
+To use, go to [sitereport.netcraft.com](sitereport.netcraft.com) and enter the url that you want to have a report generated for. The information will be automatically collected and gathered for you.
+
+## Metagoofil
+### Purpose
+Automatically searches and downloads files available on a given target domain using google dorking techniques.
+### Usage and Arguments
+To use in Kali first it must be installed with `apt-get install metagoofil`. It will then be available in the terminal under the name metagoofil.
+* -d : Specify the domain to target
+* -e : Specify the delay in seconds between searches. Google may block searches if run too quickly. 10 seconds worked for my purposes.
+* -l : How many results to search, default 100, often should be lowered
+* -o : Directory to save any found files
+* -t : File types to download. A list of file types can be entered in format 'pdf, doc, xls, ppt, docx, xlsx'
+
+# Lab 2-2
+
+## NMAP
+### Purpose
+NMAP is a flexible, adaptable tool that provides a variety of functions. At it's most basic level, however, it is the industry standard port scanner, able to use a variety of techniques to determine which ports on any given device may be open or closed. It is also capable of performing basic vulnerability scanning and OS printing.
+
+### Basic Usage and Arguments
+The command is called from the command line in the following format `nmap [scan arguments] [ip address range] [output arguments]`
+
+**Input Arguments**
+* -sS : Syn Scan, the default NMAP port scan. Sends just a syn scan to each port.
+* -sT : Full TCP handshake scan. Matches open ports with high confidence but is very visible.
+* -sN / sF / sX : Null, Fin, and XMAS scans. May avoid firewall rules and attempt to identify ports by sending strange packets that trigger specific replies if the standard TCP implementation is followed. Do not work well on Microsoft systems.
+* -p : Specify which ports you want to be scanned in format 80, 443, 21, 22
+* -sV : Attempts Service Identification on open ports. Useful when strange port numbers are encountered or you believe non-standard ports may be used.
+* -T : Timing argument. Takes a number from 0-5 with higher being faster. Generally once inside a network fast scans can be used.
+* -Pn : Skip host discovery. This flag should always be used, otherwise some hosts can be skipped that are online.
+* -iL : Allows for targets to be read from an input file. File must be formatted with each ip address or hostname to be scanned separated by a space, tab, or newline. 
+* -O : Allows for OS Scan Detection to be performed. If being run, the flags `--osscan-limit` and `--max-os-tries 2` should be set to prevent NMAP from wasting time attempting to fingerprint PCs it will have trouble successfully identifying. 
+
+**Output Arguments**
+* -oN / -oX / -oG : Output NMAP results to a file in normal, XML, or Greppable format.
+
+### Troubleshooting
+While running this lab I had an early problem where I was unable to detect all of the devices that should have been visible on the network. This was because I was failing to use the -Pn flag and host discovery was skipping an online device. Making sure to include that flag with every NMAP scan is fairly important.
