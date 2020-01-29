@@ -51,3 +51,23 @@ The command is called from the command line in the following format `nmap [scan 
 
 ### Troubleshooting
 While running this lab I had an early problem where I was unable to detect all of the devices that should have been visible on the network. This was because I was failing to use the -Pn flag and host discovery was skipping an online device. Making sure to include that flag with every NMAP scan is fairly important.
+
+# LAB 3-1
+## NMAP NSE
+
+### Basic Usage and Arguments
+Using the NMAP NSE (NMAP Scripting Engine) allows you to perform additional tasks with NMAP. This can include some basic vulnerability    
+
+To use the default scripts that come with nmap, the `--script` argument should be used. This argument accepts either a script category, script name, or a directory path to a directory containing scripts. In addition, the `-sC` flag could be passed to run the "default" scripts
+
+### Useful Script Categories
+* auth - Contains scripts that try to guess or obtain credentials
+* brute - Attempts to bruteforce systems
+* dos - Attempts to perform denial of service attacks on certain ports/services
+* exploit - Checks to see if exploits exist by performing exploits
+* fuzzer - Likely should not be run, sends random input to services to see if any bugs may occur. Bandwidth and processor intensive
+* vuln - Contains scripts that try to perform basic vulnerability scans. 
+
+### Issues and Troubleshooting
+I had an issue where running scripts in the vulnerability category would cause NMAP to hang at 98.57% completion for long periods of time. Because of this I was unable to use this category. Troubleshooting steps would be to check to see which scripts are in that category, and run them one by one.
+
