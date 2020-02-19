@@ -173,4 +173,5 @@ Example: `search description:"SMB Version" category:auxiliary` will return only 
 
 ### Troubleshooting
 * If you attempt to use the exploit command and receive a notice that the command was not found, you need to make sure you are using a module first.
-* If `set PAYLOAD [path to payload] is not working, it may be that there is a default payload already set for the module.`
+* If `set PAYLOAD [path to payload]` is not working, it may be that there is a default payload already set for the module.
+* Some shell exploits do not provide a prompt. If you believe your shell should be working, try entering a command.
