@@ -124,7 +124,7 @@ Arguments actually turn the listed mangle off, rather than turning it on. Full l
 ## NCRACK
 
 ### Basic Usage and Arguments
-A tool that takes as input a list of potential passwords, a list of usernames, and a target IP and Service combination. Attempts every possible combination of usernames and passwords and prints any successful combinations to screen, or optionally to file. Contains modules to break ssh, rdp, ftp, Telnet, HTTP(s), Wordpres,s Pop3(s), IMAP, CVS, SMB, etc.
+A tool that takes as input a list of potential passwords, a list of usernames, and a target IP and Service combination. Attempts every possible combination of usernames and passwords and prints any successful combinations to screen, or optionally to file. Contains modules to break ssh, rdp, ftp, Telnet, HTTP(s), Wordpress, Pop3(s), IMAP, CVS, SMB, etc.
 
 Can be used at it's most basic with the command `ncrack --user [target username] -P [password list file] [targetip]:[port]`
 The service being attack is selected automatically based on port number if ncrack is used this way.
