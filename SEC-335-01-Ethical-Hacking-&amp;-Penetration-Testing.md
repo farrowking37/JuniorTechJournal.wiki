@@ -71,3 +71,24 @@ To use the default scripts that come with nmap, the `--script` argument should b
 ### Issues and Troubleshooting
 I had an issue where running scripts in the vulnerability category would cause NMAP to hang at 98.57% completion for long periods of time. Because of this I was unable to use this category. Troubleshooting steps would be to check to see which scripts are in that category, and run them one by one.
 
+# LAB 4-1/2/3
+##Nessus
+
+###Basic Usage and Arguments
+Nessus is a vulnerability scanning tool that can be used to help discover vulnerabilities on a system. It has hundreds of vulnerability tests (called plugins) that it can run against a target system, and will automatically generate a list of all found vulnerabilities on a given set of systems. 
+
+###Installation
+To install the free home version that allows you to scan a limited number of hosts, you can simply go to tenable's website, download the installer, and register for an activation code. Once everything is installed, you control Nessus through your web browser on port 8834 by default.
+
+###Creating and running a scan
+1. Go to Policies -> New -> Advanced Scan
+2. Name the scan
+3. (Optional) provide credentials in the credentials tab to perform a local security check. 
+4. Set any discovery settings in the discovery tab here.
+5. Leave Assessment default
+6. Disable any plugins you do not want to use.
+7. Save the policy
+8. Go to scans, select your newly created scan as the template
+9. Select the network to taret
+10. Name the scan
+11. Launch
