@@ -92,3 +92,46 @@ To install the free home version that allows you to scan a limited number of hos
 9. Select the network to taret
 10. Name the scan
 11. Launch
+
+# LAB 5-1
+
+## CEWL
+
+### Basic Usage and Arguments
+CEWL (pronounced cool) is a tool that generates lists of words based on a web page. This is useful when performing password guessing attacks, as you can generate lists of words that appear in a target's biography, linkedin, personal site, etc. Uses spidering techniques to follow links present on target URL to gain as much info as possible. This outputs a file with your words in it, one per line as they appeared in the web page.
+
+Call with the command `cewl [options] target_url`
+
+* -d: Determines the depth that their web crawler is allowed to search to (how many links deep it can go.) Default 3
+* -o: Let's the spider visit sites outside of the target URL
+* -w: Outputs the results of the command to a file
+* --with-numbers: Allows words to contain numbers
+* -a: Include page metadata in the word list.
+* -e: Include email addresses in the word list.
+
+## RSMANGLER
+
+### Basic Usage and Arguments
+RsMangler is a tool that mangles a list of words using several possible techniques. This is very useful when performing a password guessing attack as it dramatically inflates your list with potential passwords to guess by including common substitutions, additions, etc. that people may add to their base word. Outputs a list of new, mangled words, one per line.
+
+Can be used at it's most basic by using the command `rsmangler --file [input file] -o [output file]`
+
+Arguments actually turn the listed mangle off, rather than turning it on. Full list of mangles not provided here because they are very long.
+* -x: Lets you set the maximum word length
+* -m: Lets you set the minimum word length
+* -T: Disables full 1337 5p33k mangle. Useful as this expands your password list by a ton.
+
+## NCRACK
+
+### Basic Usage and Arguments
+A tool that takes as input a list of potential passwords, a list of usernames, and a target IP and Service combination. Attempts every possible combination of usernames and passwords and prints any successful combinations to screen, or optionally to file. Contains modules to break ssh, rdp, ftp, Telnet, HTTP(s), Wordpres,s Pop3(s), IMAP, CVS, SMB, etc.
+
+Can be used at it's most basic with the command `ncrack --user [target username] -P [password list file] [targetip]:[port]`
+The service being attack is selected automatically based on port number if ncrack is used this way.
+* -iX allows for target input from NMAP's XML output format.
+* -p: Allows a list of services to be passed to target
+* -P: Argument to specify list of passwords
+* -U: Argument to specify list of users.
+* -T: Timing template. Takes value 0-5 with 5 being fastest.
+* oN/-oX: Takes filename as arg, outputs to normal or XML format.
+* -f: Quits cracking after first credential is found. 
