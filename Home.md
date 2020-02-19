@@ -13,4 +13,5 @@
 6. Passive Recon Tools
 7. NMAP Usage and Arguments
 8. Nessus Setup and Usage
-9. Metasploit setup and Usage
+9. Password Guessing Tools
+10. Metasploit setup and Usage
