@@ -71,6 +71,28 @@ To use the default scripts that come with nmap, the `--script` argument should b
 ### Issues and Troubleshooting
 I had an issue where running scripts in the vulnerability category would cause NMAP to hang at 98.57% completion for long periods of time. Because of this I was unable to use this category. Troubleshooting steps would be to check to see which scripts are in that category, and run them one by one.
 
+# LAB 3-2
+## OPEN-VAS
+
+### Basic Usage and Arguments
+Open-VAS is an open source vulnerability scanner built on top of Nessus 2's vulnerability scanning framework. It is still used today, and is a good choice for smaller networks due to the wide range of vulnerability scanning options and non-existent cost to purchase. 
+
+### Setup
+With openvas installed, you may start it with `openvas-start`
+You will want to verify that the openvasd, openvasmd, and gsad services are running using `netstat -nltp`
+Note the gsad port, and connect to the Open-VAS web interface in your browser at `https://127.0.0.1:[gsad_port]`
+
+### Creating and Running a Scan
+1. Create target entries for each target in Configuration > Targets
+2. Create a new task, selecting your target and scan config (Full and Fast is a good choice)
+3. Save and Run
+
+### Viewing and Exporting Scan Report
+1. Click on the name of the task created. This will bring you to the task details page.
+2. Under the reports heading, click the date link. This will link you to the report of the vulnerabilities. 
+3. If export desired, select a file type from the drop-down in the Report: Results bar, and click "Done"
+4. On following screen click the download arrow next to the desired report, and choose to save the file when the dialog option appears.
+
 # LAB 4-1/2/3
 ## Nessus
 
