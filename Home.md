@@ -12,3 +12,5 @@
 5. Static NAT and PAT
 6. Passive Recon Tools
 7. NMAP Usage and Arguments
+8. Nessus Setup and Usage
+9. Metasploit setup and Usage
