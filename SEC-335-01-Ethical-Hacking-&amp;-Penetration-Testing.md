@@ -160,6 +160,8 @@ In Kali Linux metasplit is already installed, though it does not come started by
 * exploit: Launch the module you are currently using.
 * sessions: Allows you to view a list of open sessions nmap is tracking. To interact with a session, enter the command `sessions [session_id]`
 * nmap_db: Accepts arguments just like NMAP. Allows you to populate your service and host databases using NMAP.
+* services: Allows you to view a list of all known services
+* hosts: Allows you to view a list of all known hosts
 
 ### Troubleshooting
 * If you attempt to use the exploit command and receive a notice that the command was not found, you need to make sure you are using a module first.
