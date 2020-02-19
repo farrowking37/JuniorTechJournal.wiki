@@ -131,6 +131,10 @@ Call with the command `cewl [options] target_url`
 * -a: Include page metadata in the word list.
 * -e: Include email addresses in the word list.
 
+### Troubleshooting
+* If not information or no words are provided, it may be due to the dynamic content hosted on the page. CEWL struggles to pull words from some modern web pages like LinkedIn
+* CEWL can only work with web pages that are being hosted online. If you want to pull words from a local web page, you'll have to run your own web server and point CEWL at the page you're hosting. 
+
 ## RSMANGLER
 
 ### Basic Usage and Arguments
