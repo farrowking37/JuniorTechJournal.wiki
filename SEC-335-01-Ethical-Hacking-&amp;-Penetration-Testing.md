@@ -89,7 +89,7 @@ To install the free home version that allows you to scan a limited number of hos
 6. Disable any plugins you do not want to use.
 7. Save the policy
 8. Go to scans, select your newly created scan as the template
-9. Select the network to taret
+9. Select the network to target
 10. Name the scan
 11. Launch
 
@@ -124,7 +124,7 @@ Arguments actually turn the listed mangle off, rather than turning it on. Full l
 ## NCRACK
 
 ### Basic Usage and Arguments
-A tool that takes as input a list of potential passwords, a list of usernames, and a target IP and Service combination. Attempts every possible combination of usernames and passwords and prints any successful combinations to screen, or optionally to file. Contains modules to break ssh, rdp, ftp, Telnet, HTTP(s), Wordpress, Pop3(s), IMAP, CVS, SMB, etc.
+A tool that takes as input a list of potential passwords, a list of usernames, and a target IP and Service combination. Attempts every possible combination of usernames and passwords and prints any successful combinations to screen, or optionally to file. Contains modules to break ssh, rdp, ftp, Telnet, HTTP(s), WordPress, Pop3(s), IMAP, CVS, SMB, etc.
 
 Can be used at it's most basic with the command `ncrack --user [target username] -P [password list file] [targetip]:[port]`
 The service being attack is selected automatically based on port number if ncrack is used this way.
@@ -144,7 +144,7 @@ The service being attack is selected automatically based on port number if ncrac
 Metasploit is a framework that can be used to develop and exploit proof of concepts. It comes packaged with a wide variety of tools to allow you to test for exploits on a system, deliver payloads once the system has been exploited, and to interact with systems. 
 
 ### Setup
-In Kali Linux metasplit is already installed, though it does not come started by default. To start metasploit on Kali, the following steps must be taken.
+In Kali Linux metasploit is already installed, though it does not come started by default. To start metasploit on Kali, the following steps must be taken.
 
 1. start PostgreSQL database with `sudo service postgresql start`
 2. Start the msf database with `sudo msfdb init`
@@ -164,8 +164,8 @@ In Kali Linux metasplit is already installed, though it does not come started by
 * hosts: Allows you to view a list of all known hosts
 
 ### Refining Searches
-To refine searches, you may search in specific catagories. Particularly useful ones include:
-* category: search for particular catagories of exploit
+To refine searches, you may search in specific categories. Particularly useful ones include:
+* category: search for particular categories of exploit
 * CVE: Searches for exploits related to a particular CVE ID
 * description: searches for text in the description of the exploit.
 
