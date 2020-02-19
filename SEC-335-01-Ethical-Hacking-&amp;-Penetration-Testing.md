@@ -136,7 +136,7 @@ The service being attack is selected automatically based on port number if ncrac
 * oN/-oX: Takes filename as arg, outputs to normal or XML format.
 * -f: Quits cracking after first credential is found. 
 
-# LAB 6-1
+# LAB 6-1/2
 
 ## Metasploit
 
@@ -163,5 +163,14 @@ In Kali Linux metasplit is already installed, though it does not come started by
 * services: Allows you to view a list of all known services
 * hosts: Allows you to view a list of all known hosts
 
+### Refining Searches
+To refine searches, you may search in specific catagories. Particularly useful ones include:
+* category: search for particular catagories of exploit
+* CVE: Searches for exploits related to a particular CVE ID
+* description: searches for text in the description of the exploit.
+
+Example: `search description:"SMB Version" category:auxiliary` will return only auxiliary modules with the the string "SMB Version" in the description.
+
 ### Troubleshooting
 * If you attempt to use the exploit command and receive a notice that the command was not found, you need to make sure you are using a module first.
+* If `set PAYLOAD [path to payload] is not working, it may be that there is a default payload already set for the module.`
