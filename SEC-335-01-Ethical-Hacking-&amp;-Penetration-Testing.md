@@ -135,3 +135,31 @@ The service being attack is selected automatically based on port number if ncrac
 * -T: Timing template. Takes value 0-5 with 5 being fastest.
 * oN/-oX: Takes filename as arg, outputs to normal or XML format.
 * -f: Quits cracking after first credential is found. 
+
+# LAB 6-1
+
+## Metasploit
+
+### Description
+Metasploit is a framework that can be used to develop and exploit proof of concepts. It comes packaged with a wide variety of tools to allow you to test for exploits on a system, deliver payloads once the system has been exploited, and to interact with systems. 
+
+### Setup
+In Kali Linux metasplit is already installed, though it does not come started by default. To start metasploit on Kali, the following steps must be taken.
+
+1. start PostgreSQL database with `sudo service postgresql start`
+2. Start the msf database with `sudo msfdb init`
+3. Launch the metasploit console with `msfconsole`
+
+### Commands
+* workspace -a: Create a new workspace and set it as your current working workspace
+* workspace: Switch to a new workspace
+* search: Allows you to search for a metasploit module. search MySQL searches for any module related to MySQL for example
+* use: Allows you to set which metasploit module you want to use
+* info: Allows you to view the options for a given module
+* set: Allows you to set the values for the module you are currently using.
+* exploit: Launch the module you are currently using.
+* sessions: Allows you to view a list of open sessions nmap is tracking. To interact with a session, enter the command `sessions [session_id]`
+* nmap_db: Accepts arguments just like NMAP. Allows you to populate your service and host databases using NMAP.
+
+### Troubleshooting
+* If you attempt to use the exploit command and receive a notice that the command was not found, you need to make sure you are using a module first.
