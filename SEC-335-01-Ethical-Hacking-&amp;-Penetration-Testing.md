@@ -201,3 +201,34 @@ Example: `search description:"SMB Version" category:auxiliary` will return only 
 * If you attempt to use the exploit command and receive a notice that the command was not found, you need to make sure you are using a module first.
 * If `set PAYLOAD [path to payload]` is not working, it may be that there is a default payload already set for the module.
 * Some shell exploits do not provide a prompt. If you believe your shell should be working, try entering a command.
+
+# LAB 7-1
+
+## Shellshock via Apache CGI
+
+### Description
+This is a technique rather than a software. Systems running versions of Bash that are vulnerable to shellshock as well as Apache CGIs are vulnerable to a critical remote code execution attack.  
+
+### Setup
+I setup two VMs, one running KALI 2019.4, the other running a simple Apache CGI page that printed out the current system date time.
+
+### Exploit.
+From the Kali system, I made a request to the server where my user agent contained a shellshock command to print the /etc/passwd file. Since the user agent is stored off as a variable, when the subshell is created to respond to my request the embedded command will run. `wget -U "(){ test;};echo \"Content-type: text/plain"; echo; echo; /bin/cat /etc/passwd`
+
+When this request is received by the webserver, the page created by the response will also include a full printout of the password file. 
+
+# LAB 9-1
+
+##John the Ripper
+
+###Description
+John the Ripper, aka John or JTR is the standard software used for password cracking. It provides the tools needed to recombine an /etc/passwd and an /etc/shadow file, and then attempt to crack the passwords stored in the combined file. 
+
+###Basic Usage and Arguments
+There are two steps involved in the basic cracking process. First, the /etc/passwd and /etc/shadow files need to be recombined. To do this, the command `unshadow [passwdfile] [shadowfile] > [combinedfile]` can be used, where each of the variables in brackets is the path where that file can be found or saved.
+
+Then, the command is simply `john [combinedfile]`.
+
+If the user would like to use a passwordlist other than the default, or would like to impliment mangling rules, the following flags can be used.
+* --wordlist=[pathtowordlist] - Allows the user to specify a particular wordlist.
+* --rules - Enables mangling rules. 
