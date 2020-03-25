@@ -219,12 +219,12 @@ When this request is received by the webserver, the page created by the response
 
 # LAB 9-1
 
-##John the Ripper
+## John the Ripper
 
-###Description
+### Description
 John the Ripper, aka John or JTR is the standard software used for password cracking. It provides the tools needed to recombine an /etc/passwd and an /etc/shadow file, and then attempt to crack the passwords stored in the combined file. 
 
-###Basic Usage and Arguments
+### Basic Usage and Arguments
 There are two steps involved in the basic cracking process. First, the /etc/passwd and /etc/shadow files need to be recombined. To do this, the command `unshadow [passwdfile] [shadowfile] > [combinedfile]` can be used, where each of the variables in brackets is the path where that file can be found or saved.
 
 Then, the command is simply `john [combinedfile]`.
