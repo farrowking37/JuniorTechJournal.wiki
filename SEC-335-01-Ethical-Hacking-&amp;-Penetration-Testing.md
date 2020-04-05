@@ -232,3 +232,24 @@ Then, the command is simply `john [combinedfile]`.
 If the user would like to use a passwordlist other than the default, or would like to impliment mangling rules, the following flags can be used.
 * --wordlist=[pathtowordlist] - Allows the user to specify a particular wordlist.
 * --rules - Enables mangling rules. 
+
+# LAB 10-1
+## PHP Shell Lab
+
+### Description
+This lab covered the process of creating a basic PHP web shell and interacting with it to run commands on your target server through your web connection.
+
+### Setup
+In order to create a PHP web shell you have to have a means to create or upload a PHP file on the target system. That can be accomplished in a number of ways.
+1. Using a file upload tool provided by the web-server to upload the file
+2. Use another exploit or low level access to create the file on the server.
+3. Use another web exploit such as XSS to create the shell.
+
+A simple PHP GET webshell can look a little something like this.
+`<?php system($_GET['cmd']; ?>`
+
+### Usage
+In order to interact with the above script, you would send a webrequest that looks like the following.
+`http://127.0.0.1/cmd.php?cmd='cat%20/etc/passwd'`
+
+More complex webshells may use obfuscation techniques within the code to make it less obvious what command is being run, or may use several layers of encoding on the commands to make them less likely to be read by an IDS.
